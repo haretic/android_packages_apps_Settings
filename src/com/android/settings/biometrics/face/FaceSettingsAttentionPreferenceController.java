@@ -134,6 +134,8 @@ public class FaceSettingsAttentionPreferenceController extends FaceSettingsPrefe
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // Nothing to switch on a device whose face unlock can't tell.
+        return mContext.getResources().getBoolean(R.bool.config_face_intro_show_require_eyes)
+                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 }
